@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reborn Tech Global - Christmas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,Roboto,Arial,sans-serif;color:#fff}
+#stage{position:absolute;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:#000}
+.tech{background-color:#0a0b0f;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(circle at 50% 30%,#151822,#0a0b0f 70%);background-size:48px 48px,48px 48px,100% 100%}
+.back{position:absolute;left:-60px;top:-100px;width:1200px;height:2120px;filter:blur(36px) brightness(.45)}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.whole{object-fit:contain}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 52%,rgba(0,0,0,.82) 82%,rgba(0,0,0,.9))}
+.title{position:absolute;left:90px;right:90px;bottom:270px;text-align:center;font-weight:800;font-size:90px;line-height:1.08;letter-spacing:-.025em;text-shadow:0 4px 24px rgba(0,0,0,.8);text-wrap:balance}
+.title:before{content:"";display:block;width:120px;height:6px;margin:0 auto 34px;background:#D4AF37}
+.title:after{content:"";display:block;width:14px;height:14px;border-radius:7px;margin:30px auto 0;background:#c8202f}
+.logo{position:absolute;left:130px;top:550px;width:820px;height:820px;object-fit:contain}
+.logo.end{left:190px;top:300px;width:700px;height:700px}
+.site{font-size:74px}.call{display:block;font-size:44px;font-weight:500;margin-top:40px}.num{display:block;color:#D4AF37;font-size:70px;margin-top:8px}
+.phone{position:absolute;left:60px;top:170px;width:960px;height:1080px;border-radius:64px;background:#12151c;border:2px solid rgba(255,255,255,.12);box-shadow:0 40px 90px rgba(0,0,0,.7);overflow:hidden}
+.bar{display:flex;align-items:center;gap:28px;padding:44px 50px;background:#1a1e28;font-size:46px;font-weight:700;border-bottom:3px solid #D4AF37}
+.av{width:90px;height:90px;border-radius:45px;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center}
+.msg{position:absolute;max-width:760px;padding:38px 46px;border-radius:48px;font-size:54px;line-height:1.3;opacity:0}
+.me{right:44px;top:270px;background:#D4AF37;color:#000;border-bottom-right-radius:12px}
+.bot{left:44px;top:530px;background:#fff;color:#000;border-bottom-left-radius:12px}
+.dots{left:44px;top:530px;background:#222734;display:flex;gap:20px;padding:50px}
+.dots i{width:26px;height:26px;border-radius:13px;background:#fff}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#credit{display:flex;align-items:center;justify-content:center;text-align:center;font-size:62px;font-weight:700;line-height:1.3;padding:0 120px;z-index:6}
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:30px;background:#000;text-align:center;z-index:20}
+#play{font:800 28px Inter,Arial,sans-serif;padding:28px 64px;border:0;border-radius:60px;background:#D4AF37;color:#000}
+#play:disabled{opacity:.35}
+#status{font-size:16px;line-height:1.6;color:#ccc;word-break:break-all}
+</style></head><body>
+<div id="stage"><canvas id="snow" width="540" height="960"></canvas></div>
+<div id="gate"><button id="play" disabled>Play</button><div id="status">Loading</div></div>
+<script>
+const C='https://res.cloudinary.com/zznslxmz/',V=C+'video/upload/',I=C+'image/upload/';
+const LOGO=I+'v1797969576/IMG_2517_2_nzzavp.jpg',MUSIC=V+'v1797972392/music_m2o06s.mp3';
+const voice=p=>V+p+'.mp3';
+const SCENES=[
+ {t:'Christmas is here',vid:V+'Visual-1_ilbwz0.mp4',a:voice('v1797970913/scene-1_b5prbv'),snow:1},
+ {t:'Lights. Laughter. Family.',vid:V+'visual-2_nmfpqv.mp4',a:voice('v1797971004/scene-2_vufbkr'),snow:1},
+ {t:'A message for you',img:I+'v1797970113/visual-3_eiorne.jpg',a:voice('v1797971132/scene-3_zg41jv'),snow:1},
+ {t:'Reborn Tech Global',img:I+'v1797970233/visual-4_ovewm0.jpg',a:voice('v1797971342/scene-4_q1jumz')},
+ {t:'AI Chatbots and Automation',chat:1,a:voice('v1797971633/scene-5_k2wbn8')},
+ {t:'Websites and Apps',img:I+'v1797970369/visual-5_iyqjgk.jpg',a:voice('v1797971755/scene-6_wbmdc8')},
+ {t:'Brand Videos',img:I+'v1797970466/visual-6_vl8xmv.jpg',a:voice('v1797971870/scene-7_xmotpa')},
+ {t:'Software and Hardware Support',img:I+'v1797970547/visual-7_k3laqu.jpg',a:voice('v1797971949/scene-8_kdq3dd')},
+ {t:'Crypto and Gift Cards to Naira',img:I+'v1797970673/visual-8_frtxhc.jpg',a:voice('v1797972052/scene-9_m3ske7')},
+ {t:'Merry Christmas and a Prosperous New Year',vid:V+'visual-9_n6z2e3.mp4',a:voice('v1797972171/scene10_znjnfp'),snow:1},
+ {end:1,a:voice('v1797972306/scene11_bjdc7e')}
+];
+const $=id=>document.getElementById(id),stage=$('stage'),snow=$('snow'),gate=$('gate'),play=$('play'),status=$('status');
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+const FADE=.5,files={},layers=[];
+let t0=0,total=0,running=false,sources=[];
+
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);
+ stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+function el(tag,cls,parent,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;if(parent)parent.appendChild(e);return e}
+
+async function load(url){
+ const r=await fetch(url);if(!r.ok)throw 0;
+ if(url.endsWith('.mp3'))return AC.decodeAudioData(await r.arrayBuffer());
+ const src=URL.createObjectURL(await r.blob());
+ if(url.endsWith('.jpg')){const im=new Image();im.src=src;await im.decode();return im}
+ const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';
+ await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;setTimeout(no,20000);v.src=src;v.load()});
+ return v;
+}
+async function loadAll(){
+ const urls=[LOGO,MUSIC,...SCENES.flatMap(s=>[s.vid||s.img,s.a]).filter(Boolean)].filter(u=>!files[u]);
+ let done=0;const bad=[];play.disabled=true;play.textContent='Play';
+ await Promise.all(urls.map(async u=>{
+  try{files[u]=await load(u);status.textContent=`Loading ${++done} of ${urls.length}`}
+  catch(e){bad.push(u.split('/').pop())}
+ }));
+ if(bad.length){status.innerHTML='Could not load:<br>'+bad.join('<br>');play.textContent='Retry';play.disabled=false;play.onclick=loadAll;return}
+ try{await Promise.race([Promise.all([500,700,800].map(w=>document.fonts.load(w+' 90px Inter'))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+ build();status.textContent='Turn your volume up';play.disabled=false;play.onclick=start;
+}
+
+function build(){
+ let at=0;
+ const add=(s,dur,cls)=>{const L={s,at,dur,el:el('div','layer '+(cls||''))};stage.insertBefore(L.el,snow);layers.push(L);at+=dur;return L};
+ const open=add({},1.5);open.logo=el('img','logo',open.el);open.logo.src=files[LOGO].src;
+ SCENES.forEach(s=>{
+  const L=add(s,files[s.a].duration+.4,(s.chat||s.end)?'tech':'');L.voice=files[s.a];
+  const m=files[s.vid||s.img];
+  if(m){
+   const w=m.videoWidth||m.naturalWidth,h=m.videoHeight||m.naturalHeight;
+   const whole=w/h>.8; /* a 9:16 crop would lose over 30% of the width */
+   if(whole){L.back=el('canvas','back',L.el);L.back.width=54;L.back.height=96}
+   m.className='media'+(whole?' whole':'');L.el.appendChild(m);L.media=m;
+   if(whole&&s.img)blurCopy(L);
+   el('div','shade',L.el);
+  }
+  if(s.chat){
+   const p=el('div','phone',L.el,'<div class="bar"><div class="av">R</div>Reborn Tech Global</div>');
+   L.me=el('div','msg me',p,'Are you open today?');
+   L.dots=el('div','msg dots',p,'<i></i><i></i><i></i>');
+   L.bot=el('div','msg bot',p,'Yes! How can I help you?');
+  }
+  if(s.end){
+   el('img','logo end',L.el).src=files[LOGO].src;
+   L.title=el('div','title',L.el,'<span class="site">reborntechglobal.com</span><span class="call">Call or message:</span><span class="num">+2348111689782</span>');
+  }else L.title=el('div','title',L.el,s.t);
+ });
+ const cr=add({},3);cr.el.id='credit';cr.el.textContent='A Reborn Tech Global Production';cr.credit=1;
+ total=at;
+}
+function blurCopy(L){
+ const m=L.media,w=m.videoWidth||m.naturalWidth,h=m.videoHeight||m.naturalHeight,k=Math.max(54/w,96/h);
+ L.back.getContext('2d').drawImage(m,(54-w*k)/2,(96-h*k)/2,w*k,h*k);
+}
+
+async function start(){
+ gate.style.display='none';
+ try{await document.documentElement.requestFullscreen()}catch(e){}
+ try{await navigator.wakeLock.request('screen')}catch(e){}
+ await AC.resume();
+ sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[];
+ layers.forEach(L=>{if(L.s.vid){L.media.pause();L.media.currentTime=0}});
+ t0=AC.currentTime+.2;
+ const gain=AC.createGain();gain.connect(AC.destination);
+ const music=AC.createBufferSource();music.buffer=files[MUSIC];music.loop=true;music.connect(gain);
+ const g=gain.gain;g.setValueAtTime(.25,t0);
+ layers.forEach(L=>{
+  if(!L.voice)return;
+  const a=t0+L.at+.2,b=a+L.voice.duration;
+  g.setValueAtTime(.25,a-.2);g.linearRampToValueAtTime(.12,a);
+  g.setValueAtTime(.12,b);g.linearRampToValueAtTime(.25,b+.2);
+  const v=AC.createBufferSource();v.buffer=L.voice;v.connect(AC.destination);v.start(a);sources.push(v);
+ });
+ g.setValueAtTime(.25,t0+total-3);g.linearRampToValueAtTime(0,t0+total-.1);
+ music.start(t0);music.stop(t0+total);sources.push(music);
+ if(!running){running=true;requestAnimationFrame(frame)}
+}
+
+const clamp=x=>Math.max(0,Math.min(1,x));
+const back=x=>{x=clamp(x)-1;return 1+2.3*x*x*x+1.3*x*x}; /* snap with a small overshoot */
+function pop(e,p){e.style.opacity=clamp(p*2);e.style.transform=`translateY(${(1-back(p))*50}px)`}
+
+function frame(){
+ const t=Math.max(0,AC.currentTime-t0);let snowA=0;
+ layers.forEach((L,i)=>{
+  const local=t-L.at,last=i===layers.length-1;
+  const on=local>=0&&(local<L.dur+FADE||last);
+  L.el.style.visibility=on?'visible':'hidden';
+  if(!on){if(L.s.vid&&!L.media.paused)L.media.pause();return}
+  const f=clamp(local/(L.credit?.8:FADE)),e=1-Math.pow(1-f,3);
+  L.el.style.opacity=i?f:1;
+  /* keynote "expand" transition, softened with a crossfade */
+  L.el.style.clipPath=(i&&!L.credit&&f<1)?`inset(${(1-e)*6}% ${(1-e)*6}% round ${(1-e)*60}px)`:'none';
+  if(local<L.dur)snowA=snowA*(1-f)+(L.s.snow?f:0);
+  if(L.logo)L.logo.style.opacity=clamp(local/.4);
+  if(L.s.vid){if(L.media.paused&&AC.state==='running')L.media.play().catch(()=>{});if(L.back&&L.media.readyState>1)blurCopy(L)}
+  if(L.s.img)L.media.style.transform=`scale(${1+.07*clamp(local/(L.dur+FADE))})`;
+  if(L.title){pop(L.title,(local-.25)/.5);L.title.style.opacity*=clamp((L.s.end?1:(L.dur-local)/.25))}
+  if(L.me){
+   const reply=Math.min(2.6,L.dur*.55),typing=Math.min(1.3,reply*.5);
+   pop(L.me,(local-.4)/.4);pop(L.bot,(local-reply)/.4);
+   L.dots.style.opacity=(local>typing&&local<reply)?1:0;
+   [...L.dots.children].forEach((d,n)=>d.style.transform=`translateY(${-14*Math.max(0,Math.sin(local*9-n*.9))}px)`);
+  }
+ });
+ drawSnow(t,snowA);
+ if(t<total)requestAnimationFrame(frame);
+ else{running=false;gate.style.display='flex';gate.style.background='rgba(0,0,0,.6)';play.textContent='Play again';status.textContent=''}
+}
+const flakes=Array.from({length:70},()=>({x:Math.random()*540,y:Math.random()*980,r:1+Math.random()*2.2,v:25+Math.random()*45,p:Math.random()*7}));
+function drawSnow(t,a){
+ const c=snow.getContext('2d');c.clearRect(0,0,540,960);c.fillStyle='#fff';c.globalAlpha=a*.65;
+ flakes.forEach(f=>{c.beginPath();c.arc(f.x+Math.sin(t+f.p)*12,(f.y+f.v*t)%980-10,f.r,0,7);c.fill()});
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!running)return;
+ if(document.hidden){AC.suspend();layers.forEach(L=>L.s.vid&&L.media.pause())}else AC.resume();
+});
+loadAll();
+</script></body></html>
